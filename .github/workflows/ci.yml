@@ -1,0 +1,18 @@
+name: ci
+on: pull_request
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: info
+        run: |
+          echo "base_ref=${{ github.base_ref }}"
+          echo "head_sha=$(git rev-parse HEAD)"
+          echo "event_sha=${{ github.sha }}"
+      - name: check
+        run: |
+          sleep 20
+          if grep -rnE '<<<<<<<|BROKEN' files; then exit 1; fi
