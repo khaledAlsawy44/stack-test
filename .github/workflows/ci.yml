@@ -6,12 +6,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
       - name: info
         run: |
           echo "base_ref=${{ github.base_ref }}"
-          echo "head_sha=$(git rev-parse HEAD)"
-          echo "event_sha=${{ github.sha }}"
+          echo "checked_out_sha=$(git rev-parse HEAD)"
+          echo "pr_head_sha=${{ github.event.pull_request.head.sha }}"
+          echo "pr_base_sha=${{ github.event.pull_request.base.sha }}"
+          git log -1 --format="checked_out_parents=%P"
       - name: check
         run: |
           sleep 20
